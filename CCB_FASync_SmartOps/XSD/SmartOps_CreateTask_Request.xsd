@@ -1,0 +1,80 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="https://schemas.nama.com/SmartOps/FASync/CreateTask" targetNamespace="https://schemas.nama.com/SmartOps/FASync/CreateTask" elementFormDefault="qualified" xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" nxsd:version="JSON" nxsd:encoding="UTF-8">
+   <xsd:element name="request">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element name="location">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="accountNumber" type="xsd:string"/>
+                     <xsd:element name="idAccount" type="xsd:string"/>
+                     <xsd:element name="idServicePoint" type="xsd:string"/>
+                     <xsd:element name="servicePointStatus" type="xsd:string"/>
+                     <xsd:element name="servicePointType" type="xsd:string"/>
+                     <xsd:element name="accountType" type="xsd:string"/>
+                     <xsd:element name="tariff" type="xsd:string"/>
+                     <xsd:element name="customerName" type="xsd:string"/>
+                     <xsd:element name="email" type="xsd:string"/>
+                     <xsd:element name="phone" type="xsd:string"/>
+                     <xsd:element name="latitude" type="xsd:double"/>
+                     <xsd:element name="longitude" type="xsd:double"/>
+                     <xsd:element name="regionName" type="xsd:string"/>
+                     <xsd:element name="areaName" type="xsd:string"/>
+                     <xsd:element name="geoCodeName" type="xsd:string"/>
+                     <xsd:element name="city" type="xsd:string"/>
+                     <xsd:element name="postalCode" type="xsd:string"/>
+                     <xsd:element name="address" type="xsd:string"/>
+                     <xsd:element name="priority" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="meter">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="badgeNumber" type="xsd:string"/>
+                     <xsd:element name="serialNumber" type="xsd:string"/>
+                     <xsd:element name="barcode" type="xsd:string"/>
+                     <xsd:element name="unit" type="xsd:string"/>
+                     <xsd:element name="status" type="xsd:string"/>
+                     <xsd:element name="manufacturer" type="xsd:string"/>
+                     <xsd:element name="model" type="xsd:string"/>
+                     <xsd:element name="meterTypeCode" type="xsd:string"/>
+                     <xsd:element name="meterLocationCode" type="xsd:string"/>
+                     <xsd:element name="meterInstallationDate" type="xsd:string"/>
+                     <xsd:element name="meterRemovalDate"  type="xsd:string"/>
+                     <xsd:element name="size" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="task">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="idTaskCase"  type="xsd:string"/>
+                     <xsd:element name="idFieldActivity" type="xsd:string"/>
+                     <xsd:element name="fieldActivityType" type="xsd:string"/>
+                     <xsd:element name="taskCreationDate" type="xsd:string"/>
+                     <xsd:element name="idCase" type="xsd:string"/>
+                     <xsd:element name="caseType" type="xsd:string"/>
+                     <xsd:element name="caseCreationDate" type="xsd:string"/>
+                     <xsd:element name="scheduledDate" type="xsd:string"/>
+                     <xsd:element name="idPriority" type="xsd:string"/>
+                     <xsd:element name="taskDataList" maxOccurs="unbounded">
+                        <xsd:complexType>
+                           <xsd:sequence>
+                              <xsd:element name="idDataType" type="xsd:string"/>
+                              <xsd:element name="dataIndex" type="xsd:string"/>
+                              <xsd:element name="dataValue" type="xsd:string"/>
+                           </xsd:sequence>
+                        </xsd:complexType>
+                     </xsd:element>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+<xsd:annotation xmlns="">
+      <xsd:appinfo>NXSDSAMPLE=</xsd:appinfo>
+      <xsd:appinfo>USEHEADER=false</xsd:appinfo>
+   </xsd:annotation>
+</xsd:schema>

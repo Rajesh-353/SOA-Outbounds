@@ -1,0 +1,19 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="https://schemas.nama.com/SmartOps/FASync/CreateTask"
+            targetNamespace="https://schemas.nama.com/SmartOps/FASync/CreateTask" elementFormDefault="qualified"
+            xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" nxsd:version="JSON" nxsd:encoding="UTF-8">
+  <xsd:element name="error">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="IdErrorCode" type="xsd:integer"/>
+        <xsd:element name="ErrorMessage" type="xsd:string"/>
+        <xsd:element name="ErrorDetails" type="xsd:string"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  
+  <xsd:annotation xmlns="SDSD">
+    <xsd:appinfo>NXSDSAMPLE=</xsd:appinfo>
+    <xsd:appinfo>USEHEADER=false</xsd:appinfo>
+  </xsd:annotation>
+</xsd:schema>

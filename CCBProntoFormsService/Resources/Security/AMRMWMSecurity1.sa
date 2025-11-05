@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ser:service-account xsi:type="ser:StaticServiceAccount" xmlns:ser="http://www.bea.com/wli/sb/services" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con="http://www.bea.com/wli/sb/resources/config">
+    <ser:description/>
+    <ser:static-account>
+        <con:username>qXoJqwToj0Ax8puBPNc7buUxJNUPniu4ajCw1TUMRRB4KlHaXMmyHyxmwmcSJIebQIP/SSBH6aXbKbf+9TDMeKTR61rCkfgJNjSAx5iWXH9qQeOQYiW1HI0hp/XM9u5vDbChmoCZLzYlDS7QdGKVtKhy5BnmLqUPoXh5E8+hk/E=</con:username>
+        <con:password>UMGzwROzeyoEfRugCFmXbuMV24P+CDN0KF3C0wgDCd9gja4osqQg21/E1ZAXZUaWM8FeQtPf3wq5n4k5ut6GhjUn+j8kBX2WiVQrAtZAiwgWizJwQEtY72iy7T9rtDksa8BZ9tmNxW7udMF0gHi9MkR8Xj+eTvAUZia81PfbuAQ=</con:password>
+    </ser:static-account>
+</ser:service-account>

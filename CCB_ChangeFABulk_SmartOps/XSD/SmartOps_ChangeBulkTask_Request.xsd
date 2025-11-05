@@ -1,0 +1,27 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.nama.com/ChangeBulkTask/Request" targetNamespace="http://schemas.nama.com/ChangeBulkTask/Request" elementFormDefault="qualified" xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" nxsd:version="JSON" nxsd:encoding="UTF-8">
+   <xsd:element name="request">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element name="taskStatusList" maxOccurs="unbounded" minOccurs="0" >
+              
+        <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="idTask" minOccurs="0" type="xsd:string"/>
+                     <xsd:element name="idTaskCase" minOccurs="0" type="xsd:string"/>
+                     <xsd:element name="idFieldActivity" minOccurs="0" type="xsd:string"/>
+                     <xsd:element name="idTaskStatus" minOccurs="0" type="xsd:string"/>
+                     <xsd:element name="reason" minOccurs="0" type="xsd:string"/>
+                     <xsd:element name="idPriority" minOccurs="0"  type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+ </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+
+<xsd:annotation xmlns="">
+      <xsd:appinfo>NXSDSAMPLE=</xsd:appinfo>
+      <xsd:appinfo>USEHEADER=false</xsd:appinfo>
+   </xsd:annotation>
+</xsd:schema>

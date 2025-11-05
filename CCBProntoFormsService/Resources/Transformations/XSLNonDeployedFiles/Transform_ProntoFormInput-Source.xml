@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<request>
+  <fieldActivity>
+    <fieldActivityId>0178427209</fieldActivityId>
+    <fieldActivityType>CM-COMDC</fieldActivityType>
+    <scheduleDateTimeStart>2019-02-20T00:00:00Z</scheduleDateTimeStart>
+    <comments>complain note</comments>
+  </fieldActivity>
+  <servicePoint>
+    <servicePointId>0170333961</servicePointId>
+    <spType>P-W-SML</spType>
+    <premiseId>0170392865</premiseId>
+    <servicePointStatus>R</servicePointStatus>
+    <region>MCT</region>
+    <area>903</area>
+    <geoCode>2844</geoCode>
+    <dmaCode>903</dmaCode>
+    <xCordinate>23.664541885141</xCordinate>
+    <yCordinate>58.1111274212998</yCordinate>
+    <legacyId>E71004</legacyId>
+    <servicePointSourceStatus>C</servicePointSourceStatus>
+    <address>
+      <![CDATA[MABELLAH S,معبيله جنوبيه  MABELLAH S,معبيله جنوبيه HOUSE NO 1254 WAY NO 7777,رقم المنزل 1254 رقم السكه 7777 0123 As Seeb MCT]]>
+    </address>
+    <city>As Seeb</city>
+    <house>MABELLAH S,معبيله جنوبيه</house>
+  </servicePoint>
+  <contactData>
+    <accountId>0178640000</accountId>
+    <personId>0178640000</personId>
+    <emailId>abc@aa.com</emailId>
+    <primaryName>
+      <![CDATA[محمد بن خلفان  بن سعود  امبو سعيدي]]>
+    </primaryName>
+    <alternateName>MOHAMAD KHALFAN SOUD AL MUSAIDI</alternateName>
+    <phone>968 94 502 040</phone>
+  </contactData>
+  <meterData>
+    <meterId>0170326108</meterId>
+    <meterStatus>A</meterStatus>
+    <manufacturer>SEN</manufacturer>
+    <model>1000S_4</model>
+    <badgeNumber>14T175349</badgeNumber>
+    <meterSize>015</meterSize>
+    <readDateTime>2015-09-30T00:00:00Z</readDateTime>
+    <meterLocation>OS</meterLocation>
+    <registerList>
+      <registerId>0170330368</registerId>
+      <uom>M3</uom>
+      <registerReading>0.000000</registerReading>
+      <readType>35</readType>
+    </registerList>
+  </meterData>
+  <observationData>
+    <complaintNote>complain note</complaintNote>
+    <connectionStatus>Connected</connectionStatus>
+    <leakNote>complain note</leakNote>
+  </observationData>
+</request>

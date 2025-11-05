@@ -1,0 +1,44 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.nama.com/CreateBulkTask/Request" targetNamespace="http://schemas.nama.com/CreateBulkTask/Request" elementFormDefault="qualified" xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" nxsd:version="JSON" nxsd:encoding="UTF-8">
+   <xsd:element name="request">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element name="taskList" maxOccurs="unbounded">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="accountNumber" type="xsd:string"/>
+                     <xsd:element name="task">
+                        <xsd:complexType>
+                           <xsd:sequence>
+                              <xsd:element name="idTaskCase" type="xsd:string"/>
+                              <xsd:element name="idFieldActivity" type="xsd:string"/>
+                              <xsd:element name="fieldActivityType" type="xsd:string"/>
+                              <xsd:element name="taskCreationDate" type="xsd:string"/>
+                              <xsd:element name="idCase" type="xsd:string"/>
+                              <xsd:element name="caseType" type="xsd:string"/>
+                              <xsd:element name="caseCreationDate" type="xsd:string"/>
+                              <xsd:element name="scheduledDate" type="xsd:string"/>
+                              <xsd:element name="idPriority" type="xsd:string"/>
+                              <xsd:element name="taskDataList" maxOccurs="unbounded">
+                                 <xsd:complexType>
+                                    <xsd:sequence>
+                                       <xsd:element name="idDataType" type="xsd:string"/>
+                                       <xsd:element name="dataIndex" type="xsd:string"/>
+                                       <xsd:element name="dataValue" type="xsd:string"/>
+                                    </xsd:sequence>
+                                 </xsd:complexType>
+                              </xsd:element>
+                           </xsd:sequence>
+                        </xsd:complexType>
+                     </xsd:element>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+<xsd:annotation xmlns="">
+      <xsd:appinfo>NXSDSAMPLE=</xsd:appinfo>
+      <xsd:appinfo>USEHEADER=false</xsd:appinfo>
+   </xsd:annotation>
+</xsd:schema>

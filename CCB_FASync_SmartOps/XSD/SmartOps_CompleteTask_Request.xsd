@@ -1,0 +1,73 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.nama.com/SmartOps/CompleteTasks/Request" targetNamespace="http://schemas.nama.com/SmartOps/CompleteTasks/Request" elementFormDefault="qualified" xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" nxsd:version="JSON" nxsd:encoding="UTF-8">
+   <xsd:element name="request">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element name="task">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="idTask" type="xsd:string"/>
+                     <xsd:element name="idTaskCase" type="xsd:string"/>
+                     <xsd:element name="idFieldActivity" type="xsd:string"/>
+                     <xsd:element name="idTaskStatus" type="xsd:string"/>
+                     <xsd:element name="idTaskResult" type="xsd:string"/>
+                     <xsd:element name="userPerformed" type="xsd:string"/>
+                     <xsd:element name="performedDate" type="xsd:string"/>
+                     <xsd:element name="remarks" type="xsd:string"/>
+                     <xsd:element name="userPerformedRemarks" type="xsd:string"/>
+                     <xsd:element name="latitude" type="xsd:double"/>
+                     <xsd:element name="longitude" type="xsd:double"/>
+                     <xsd:element name="taskDetails">
+                        <xsd:complexType>
+                           <xsd:sequence>
+                              <xsd:element name="newMeter">
+                                 <xsd:complexType>
+                                    <xsd:sequence>
+                                       <xsd:element name="badgeNumber" type="xsd:string"/>
+                                       <xsd:element name="serialNumber" type="xsd:string"/>
+                                       <xsd:element name="barcode" type="xsd:string"/>
+                                       <xsd:element name="reading" type="xsd:double"/>
+                                       <xsd:element name="readingDate" type="xsd:string"/>
+                                       <xsd:element name="readingType" type="xsd:string"/>
+                                       <xsd:element name="manufacturer" type="xsd:string"/>
+                                       <xsd:element name="model" type="xsd:string"/>
+                                       <xsd:element name="unit" type="xsd:string"/>
+                                       <xsd:element name="valveIsOpened" type="xsd:string"/>
+                                    </xsd:sequence>
+                                 </xsd:complexType>
+                              </xsd:element>
+                              <xsd:element name="oldMeter">
+                                 <xsd:complexType>
+                                    <xsd:sequence>
+                                       <xsd:element name="badgeNumber" type="xsd:string"/>
+                                       <xsd:element name="serialNumber" type="xsd:string"/>
+                                       <xsd:element name="barcode" type="xsd:string"/>
+                                       <xsd:element name="reading" type="xsd:double"/>
+                                       <xsd:element name="readingDate" type="xsd:string"/>
+                                       <xsd:element name="readingType" type="xsd:string"/>
+                                    </xsd:sequence>
+                                 </xsd:complexType>
+                              </xsd:element>
+                           </xsd:sequence>
+                        </xsd:complexType>
+                     </xsd:element>
+                     <xsd:element name="taskDataList" maxOccurs="unbounded">
+                        <xsd:complexType>
+                           <xsd:sequence>
+                              <xsd:element name="idDataType" type="xsd:string"/>
+                              <xsd:element name="dataIndex" type="xsd:string"/>
+                              <xsd:element name="dataValue" type="xsd:string"/>
+                           </xsd:sequence>
+                        </xsd:complexType>
+                     </xsd:element>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+<xsd:annotation xmlns="">
+      <xsd:appinfo>NXSDSAMPLE=</xsd:appinfo>
+      <xsd:appinfo>USEHEADER=false</xsd:appinfo>
+   </xsd:annotation>
+</xsd:schema>

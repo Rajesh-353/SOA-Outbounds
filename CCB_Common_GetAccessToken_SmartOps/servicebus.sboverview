@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<composite xmlns="http://xmlns.oracle.com/sca/1.0" xmlns:ui="http://xmlns.oracle.com/soa/designer/" name="CCB_Common_GetAccessToken_SmartOps" label="CCB_Common_GetAccessToken_SmartOps" ui:displayName="CCB_Common_GetAccessToken_SmartOps"/>

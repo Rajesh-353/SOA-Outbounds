@@ -1,0 +1,29 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xs:schema targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/top/BS_DBLookup" xmlns="http://xmlns.oracle.com/pcbpel/adapter/db/top/BS_DBLookup" elementFormDefault="qualified" attributeFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:element name="LookupprontoformCollection" type="LookupprontoformCollection"/>
+   <xs:complexType name="LookupprontoformCollection">
+      <xs:sequence>
+         <xs:element name="Lookupprontoform" type="Lookupprontoform" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="Lookupprontoform">
+      <xs:sequence>
+         <xs:element name="userid" type="string100" nillable="true"/>
+         <xs:element name="formid" type="string100" minOccurs="0" nillable="true"/>
+         <xs:element name="fatype" type="string100" minOccurs="0" nillable="true"/>
+         <xs:element name="areacode" type="string100" minOccurs="0" nillable="true"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:element name="BS_DBLookupSelect_fatype_areacodeInputParameters" type="BS_DBLookupSelect_fatype_areacode"/>
+   <xs:complexType name="BS_DBLookupSelect_fatype_areacode">
+      <xs:sequence>
+         <xs:element name="fatype" type="xs:string" minOccurs="1" maxOccurs="1"/>
+         <xs:element name="areacode" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:simpleType name="string100">
+      <xs:restriction base="xs:string">
+         <xs:maxLength value="100"/>
+      </xs:restriction>
+   </xs:simpleType>
+</xs:schema>

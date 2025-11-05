@@ -1,0 +1,24 @@
+<wsdl:definitions name="BS_CCB_DB_CheckExistingFA" targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/NAMA_DevReady/CCBProntoFormsService/BS_CCB_DB_CheckExistingFA" xmlns:tns="http://xmlns.oracle.com/pcbpel/adapter/db/NAMA_DevReady/CCBProntoFormsService/BS_CCB_DB_CheckExistingFA" xmlns:jca="http://xmlns.oracle.com/pcbpel/wsdl/jca/" xmlns:plt="http://schemas.xmlsoap.org/ws/2003/05/partner-link/" xmlns:db="http://xmlns.oracle.com/pcbpel/adapter/db/BS_CCB_DB_CheckExistingFA" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <plt:partnerLinkType name="BS_CCB_DB_CheckExistingFA_plt">
+    <plt:role name="BS_CCB_DB_CheckExistingFA_role">
+      <plt:portType name="tns:BS_CCB_DB_CheckExistingFA_ptt"/>
+    </plt:role>
+  </plt:partnerLinkType>
+    <wsdl:types>
+      <schema xmlns="http://www.w3.org/2001/XMLSchema">
+        <import namespace="http://xmlns.oracle.com/pcbpel/adapter/db/BS_CCB_DB_CheckExistingFA" schemaLocation="BS_CCB_DB_CheckExistingFA.xsd"/>
+      </schema>
+    </wsdl:types>
+    <wsdl:message name="BS_CCB_DB_CheckExistingFAInput_msg">
+        <wsdl:part name="BS_CCB_DB_CheckExistingFAInput_msg" element="db:BS_CCB_DB_CheckExistingFAInput"/>
+    </wsdl:message>
+    <wsdl:message name="BS_CCB_DB_CheckExistingFAOutput_msg">
+        <wsdl:part name="BS_CCB_DB_CheckExistingFAOutput" element="db:BS_CCB_DB_CheckExistingFAOutput"/>
+    </wsdl:message>
+    <wsdl:portType name="BS_CCB_DB_CheckExistingFA_ptt">
+        <wsdl:operation name="BS_CCB_DB_CheckExistingFA">
+            <wsdl:input message="tns:BS_CCB_DB_CheckExistingFAInput_msg"/>
+            <wsdl:output message="tns:BS_CCB_DB_CheckExistingFAOutput_msg"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

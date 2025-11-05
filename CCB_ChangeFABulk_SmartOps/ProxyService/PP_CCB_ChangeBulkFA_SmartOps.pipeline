@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config">
+    <con:coreEntry>
+        <con:binding type="Any XML"/>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router errorHandler="error-ab43699.N1b463d25.0.199eb62beb2.N7d67">
+        <con:pipeline type="error" name="error-ab43699.N1b463d25.0.199eb62beb2.N7d67">
+            <con:stage id="_StageId-ab43699.N1b463d25.0.199eb62beb2.N7cfb" name="Stage Error Handler" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:context>
+                    <con1:varNsDecl prefix="cm" namespace="http://ouaf.oracle.com/schemas/f1bo/CM-FAInfoOutMsg" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:nxsdTranslation xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7cfa</con2:id>
+                        <con1:type>Native-To-XML</con1:type>
+                        <con1:sourceExpr>
+                            <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config">fn:data($fault//*:detail)</con:xqueryText>
+                        </con1:sourceExpr>
+                        <con1:nxsd ref="CCB_FASync_SmartOps/XSD/SmartOps_Error"/>
+                        <con1:schemaElement xmlns:cre="https://schemas.nama.com/SmartOps/FASync/CreateTask">cre:error</con1:schemaElement>
+                        <con1:replace-body-content/>
+                        <con1:enforceSchemaOrder>false</con1:enforceSchemaOrder>
+                    </con1:nxsdTranslation>
+                    <con1:replace varName="body" contents-only="false" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7cf9</con2:id>
+                        <con1:location>
+                            <con:xpathText xmlns:con="http://www.bea.com/wli/sb/stages/config">./*</con:xpathText>
+                        </con1:location>
+                        <con1:expr>
+                            <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config"><![CDATA[<error>
+    <idErrorCode>{fn:data($body//*:IdErrorCode)}</idErrorCode>
+    <errorMessage>{fn:data($body//*:ErrorMessage)}</errorMessage>
+    <errorDetails>{fn:data($body//*:ErrorDetails)}</errorDetails>
+  </error>]]></con:xqueryText>
+                        </con1:expr>
+                    </con1:replace>
+                    <con1:replace varName="body" contents-only="false" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7cf8</con2:id>
+                        <con2:disabled xmlns:con2="http://www.bea.com/wli/sb/stages/config">true</con2:disabled>
+                        <con1:location>
+                            <con:xpathText xmlns:con="http://www.bea.com/wli/sb/stages/config">./*</con:xpathText>
+                        </con1:location>
+                        <con1:expr>
+                            <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config">fn-bea:binary-to-text(fn-bea:inlinedXML($fault//*:detail),'UTF-8')</con:xqueryText>
+                        </con1:expr>
+                    </con1:replace>
+                    <con1:reply isError="true" xmlns:con1="http://www.bea.com/wli/sb/stages/config">
+                        <con1:id>_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7cf7</con1:id>
+                    </con1:reply>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="request" name="request-ab43699.N1b463d25.0.199eb62beb2.N7cc5">
+            <con:stage id="_StageId-ab43699.N1b463d25.0.199eb62beb2.N7bf3" name="Stage Get Token" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:context/>
+                <con:actions>
+                    <con1:wsCallout xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7bf2</con2:id>
+                        <con1:service ref="CCB_FASync_SmartOps/BusinessService/BS_SmartOps_GetAccessToken" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                        <con1:request>
+                            <con1:payload wrapped="false"/>
+                        </con1:request>
+                        <con1:response>
+                            <con1:payload wrapped="false">TokenResponse</con1:payload>
+                        </con1:response>
+                        <con1:requestTransform>
+                            <con:routing-options xmlns:con="http://www.bea.com/wli/sb/stages/transform/config">
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7bf1</con2:id>
+                                <con:restOptions>
+                                    <con:verb>POST</con:verb>
+                                    <con:accept>application/json</con:accept>
+                                </con:restOptions>
+                            </con:routing-options>
+                        </con1:requestTransform>
+                        <con1:responseTransform/>
+                    </con1:wsCallout>
+                    <con1:javaScript xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7bf0</con2:id>
+                        <con1:script>process.sessionId=process.TokenResponse.IdSession</con1:script>
+                    </con1:javaScript>
+                </con:actions>
+            </con:stage>
+            <con:stage id="_StageId-ab43699.N1b463d25.0.199eb62beb2.N7ad0" name="Stage Process Data" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:context>
+                    <con1:userNsDecl prefix="cm" namespace="http://ouaf.oracle.com/schemas/f1bo/CM-CreateFABulkOutMsgBO" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                    <con1:varNsDecl prefix="cm1" namespace="http://ouaf.oracle.com/schemas/f1bo/CM-ChangeFAStatusBulkOutMsgBO" xmlns:con1="http://www.bea.com/wli/sb/stages/config"/>
+                </con:context>
+                <con:actions>
+                    <con1:wsCallout xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7acf</con2:id>
+                        <con1:service ref="CCB_ChangeFABulk_SmartOps/BusinessService/BS_SmartOps_ChangeTaskBulk" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                        <con1:request>
+                            <con1:payload wrapped="false">ChangeBulkInput</con1:payload>
+                        </con1:request>
+                        <con1:response>
+                            <con1:payload wrapped="false">ChangeBulkOutput</con1:payload>
+                        </con1:response>
+                        <con1:requestTransform>
+                            <con1:assign varName="InputXML">
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7ace</con2:id>
+                                <con1:expr>
+                                    <con2:xsltTransform xmlns:con2="http://www.bea.com/wli/sb/stages/config">
+                                        <con2:resource ref="CCB_ChangeFABulk_SmartOps/XSLT/Transformation_SetInput"/>
+                                        <con2:input>$body/*</con2:input>
+                                    </con2:xsltTransform>
+                                </con1:expr>
+                            </con1:assign>
+                            <con1:nxsdTranslation>
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7acd</con2:id>
+                                <con1:type>XML-To-Native</con1:type>
+                                <con1:sourceExpr>
+                                    <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config">$InputXML</con2:xqueryText>
+                                </con1:sourceExpr>
+                                <con1:nxsd ref="CCB_CreateFABulk_SmartOps/XSD/SmartOps_CreateBulkTask_Request"/>
+                                <con1:schemaElement xmlns:req="http://schemas.nama.com/CreateBulkTask/Request">req:request</con1:schemaElement>
+                                <con1:assign-variable>ChangeBulkInput</con1:assign-variable>
+                                <con1:enforceSchemaOrder>false</con1:enforceSchemaOrder>
+                            </con1:nxsdTranslation>
+                            <con:routing-options xmlns:con="http://www.bea.com/wli/sb/stages/transform/config">
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7acc</con2:id>
+                                <con:restOptions>
+                                    <con:verb>POST</con:verb>
+                                    <con:accept>application/json</con:accept>
+                                </con:restOptions>
+                            </con:routing-options>
+                            <con:transport-headers copy-all="false" xmlns:con="http://www.bea.com/wli/sb/stages/transform/config">
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7acb</con2:id>
+                                <con:header-set>outbound-request</con:header-set>
+                                <con:header name="Authorization" value="expression">
+                                    <con1:xqueryText xmlns:con1="http://www.bea.com/wli/sb/stages/config">fn:concat('Bearer ' ,$sessionId)</con1:xqueryText>
+                                </con:header>
+                                <con:header name="Content-Type" value="expression">
+                                    <con1:xqueryText xmlns:con1="http://www.bea.com/wli/sb/stages/config">'application/json'</con1:xqueryText>
+                                </con:header>
+                            </con:transport-headers>
+                            <con1:assign varName="JSONPayload">
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.38.199eb9d479c.N8000</con2:id>
+                                <con1:expr>
+                                    <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config">fn-bea:binary-to-text($ChangeBulkInput,"UTF-8")</con:xqueryText>
+                                </con1:expr>
+                            </con1:assign>
+                            <con1:javaScript>
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.37.199eb9a6584.N8000</con2:id>
+                                <con1:script>var raw = process.JSONPayload; // raw JSON string with duplicate keys
+var list = [];
+
+// Regular expression to extract each { ... } block after "taskStatusList":
+var regex = /"taskStatusList"\s*:\s*\{([\s\S]*?)\}(?=\s*,|\s*\})/g;
+var match;
+
+// Loop through all matches
+while ((match = regex.exec(raw)) !== null) {
+  var objText = '{' + match[1] + '}';
+
+  // Remove trailing commas and fix invalid JSON
+  objText = objText.replace(/,\s*$/, '');
+
+  // Try parsing each taskStatusList object
+  try {
+    var parsed = JSON.parse(objText);
+
+    var task = {
+     "idTask": parsed.idTask,
+    "idTaskCase": parsed.idTaskCase,
+    "idFieldActivity": parsed.idFieldActivity,
+    "idTaskStatus": parsed.idTaskStatus,
+    "reason": parsed.reason,
+    "idPriority": parsed.idPriority
+    };
+
+    list.push(task);
+  } catch (e) {
+    // ignore invalid JSON blocks
+  }
+}
+
+// Build final output
+process.ChangeBulkInput = {
+  "taskStatusList": list
+};</con1:script>
+                            </con1:javaScript>
+                        </con1:requestTransform>
+                        <con1:responseTransform>
+                            <con1:nxsdTranslation>
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7ac9</con2:id>
+                                <con1:type>Native-To-XML</con1:type>
+                                <con1:sourceExpr>
+                                    <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config">fn:data($ChangeBulkOutput)</con:xqueryText>
+                                </con1:sourceExpr>
+                                <con1:nxsd ref="CCB_ChangeFABulk_SmartOps/XSD/SmartOps_ChangeBulkTask_Response"/>
+                                <con1:schemaElement xmlns:res="http://schemas.nama.com/ChnageBulkTask/Respnse">res:response</con1:schemaElement>
+                                <con1:replace-body-content/>
+                                <con1:enforceSchemaOrder>false</con1:enforceSchemaOrder>
+                            </con1:nxsdTranslation>
+                            <con:replace varName="body" contents-only="false" xmlns:con="http://www.bea.com/wli/sb/stages/transform/config">
+                                <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7ac8</con2:id>
+                                <con:location>
+                                    <con1:xpathText xmlns:con1="http://www.bea.com/wli/sb/stages/config">./*</con1:xpathText>
+                                </con:location>
+                                <con:expr>
+                                    <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config"><![CDATA[<response>
+{ for $i in $body/*:response/*:TaskStatusResultList
+return 
+  <taskStatusResultList>
+
+    <idTask>{fn:data($i/*:IdTask)}</idTask>
+    <idTaskCase>{fn:data($i/*:IdTaskCase)}</idTaskCase>
+    <idFieldActivity>{fn:data($i/*:IdFieldActivity)}</idFieldActivity>
+    <result>{fn:data($i/*:Result)}</result>
+    <idErrorCode>{fn:data($i/*:IdErrorCode)}</idErrorCode>
+    <errorMessage>{fn:data($i/*:ErrorMessage)}</errorMessage>
+    <errorDetails>{fn:data($i/*:ErrorDetails)}</errorDetails>
+  
+  </taskStatusResultList>}
+  </response>]]></con:xqueryText>
+                                </con:expr>
+                            </con:replace>
+                        </con1:responseTransform>
+                    </con1:wsCallout>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-ab43699.N1b463d25.0.199eb62beb2.N7cc4"/>
+        <con:flow>
+            <con:pipeline-node name="Pipeline Pair Node">
+                <con:request>request-ab43699.N1b463d25.0.199eb62beb2.N7cc5</con:request>
+                <con:response>response-ab43699.N1b463d25.0.199eb62beb2.N7cc4</con:response>
+            </con:pipeline-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config">
+    <con:coreEntry>
+        <con:binding type="Native REST" xsi:type="con:NativeRestBindingType" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router errorHandler="_onErrorHandler-a6e0271.5a3ac8b9.0.199c86be516.N8000">
+        <con:pipeline type="response" name="response-ab43699.N1b463d25.0.199eb62beb2.N76d3"/>
+        <con:pipeline name="_onErrorHandler-a6e0271.5a3ac8b9.0.199c86be516.N8000" type="error">
+            <con:stage name="Stage Error Handler">
+                <con:context/>
+                <con:actions>
+                    <con1:reply isError="true" xmlns:con1="http://www.bea.com/wli/sb/stages/config">
+                        <con1:id>_ActionId-a6e0271.5a3ac8b9.1.199c86c502f.N8000</con1:id>
+                    </con1:reply>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="request" name="request-ab43699.N1b463d25.0.199eb62beb2.N76d4">
+            <con:stage id="_StageId-ab43699.N1b463d25.0.199eb62beb2.N76d2" name="Stage Process Request">
+                <con:context/>
+                <con:actions>
+                    <con2:wsCallout xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con2="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N779f</con3:id>
+                        <con2:service ref="CCB_Common_GetAccessToken_SmartOps/BusinessService/BS_CCB_DB_GetAuthToken" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+                        <con2:operation>CCB_DB_GetAuthTokenSelect</con2:operation>
+                        <con2:request>
+                            <con2:body wrapped="false">DBInput</con2:body>
+                            <con2:header/>
+                        </con2:request>
+                        <con2:response>
+                            <con2:body wrapped="false">DBOutput</con2:body>
+                            <con2:header/>
+                        </con2:response>
+                        <con2:requestTransform>
+                            <con2:assign varName="DBInput">
+                                <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7465</con3:id>
+                                <con2:expr>
+                                    <con3:xqueryText xmlns:con3="http://www.bea.com/wli/sb/stages/config">&lt;CCB_DB_GetAuthTokenSelect_serviceNameInputParameters xmlns="http://xmlns.oracle.com/pcbpel/adapter/db/top/CCB_DB_GetAuthToken">
+  &lt;serviceName>CCB_Common_GetAccessToken_SmartOps&lt;/serviceName>
+&lt;/CCB_DB_GetAuthTokenSelect_serviceNameInputParameters></con3:xqueryText>
+                                </con2:expr>
+                            </con2:assign>
+                        </con2:requestTransform>
+                        <con2:responseTransform/>
+                    </con2:wsCallout>
+                    <con1:transport-headers copy-all="false" xmlns:con1="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.3b.199fb53163c.N7fff</con2:id>
+                        <con1:header-set>inbound-response</con1:header-set>
+                        <con1:header name="Content-Type" value="expression">
+                            <con2:xqueryText xmlns:con2="http://www.bea.com/wli/sb/stages/config">'application/json'</con2:xqueryText>
+                        </con1:header>
+                    </con1:transport-headers>
+                    <con2:ifThenElse xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config" xmlns:con2="http://www.bea.com/wli/sb/stages/transform/config">
+                        <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N776a</con3:id>
+                        <con2:case id="_BranchId-ab43699.N1b463d25.0.199eb62beb2.N7769">
+                            <con2:condition>
+                                <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config">fn:current-dateTime() > $DBOutput//*:expDate or fn:not(fn:exists($DBOutput//*:expDate))</con:xqueryText>
+                            </con2:condition>
+                            <con2:actions>
+                                <con2:javaScript>
+                                    <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.3e.199fbc47d55.N8000</con3:id>
+                                    <con2:script>process.GetTokenInput={
+"applicationName": "OSB",
+"applicationVersion": "1.0.0"
+}</con2:script>
+                                </con2:javaScript>
+                                <con2:wsCallout>
+                                    <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.29.199e7450671.N7fff</con3:id>
+                                    <con2:service ref="CCB_Common_GetAccessToken_SmartOps/BusinessService/BS_SmartOps_GetAccessToken" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+                                    <con2:request>
+                                        <con2:payload wrapped="false">GetTokenInput</con2:payload>
+                                    </con2:request>
+                                    <con2:response>
+                                        <con2:payload wrapped="false">GetTokenOutput</con2:payload>
+                                    </con2:response>
+                                    <con2:requestTransform>
+                                        <con2:routing-options>
+                                            <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.3f.199fbc4f11f.N8000</con3:id>
+                                            <con2:restOptions>
+                                                <con2:verb>POST</con2:verb>
+                                                <con2:accept>application/json</con2:accept>
+                                            </con2:restOptions>
+                                        </con2:routing-options>
+                                    </con2:requestTransform>
+                                    <con2:responseTransform>
+                                        <con2:javaScript>
+                                            <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.43.199fbc92048.N8000</con3:id>
+                                            <con2:script>process.idSession=process.GetTokenOutput.IdSession</con2:script>
+                                        </con2:javaScript>
+                                    </con2:responseTransform>
+                                </con2:wsCallout>
+                                <con2:route xmlns:con2="http://www.bea.com/wli/sb/stages/publish/config">
+                                    <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.42.199fbc67bff.N8000</con3:id>
+                                    <con2:service ref="CCB_Common_GetAccessToken_SmartOps/BusinessService/BS_CCB_DB_GetAuthToken" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"/>
+                                    <con2:operation>merge</con2:operation>
+                                    <con2:outboundTransform>
+                                        <con3:replace varName="body" contents-only="true" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con4:id xmlns:con4="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.42.199fbc67bff.N7fff</con4:id>
+                                            <con3:location>
+                                                <con:xpathText xmlns:con="http://www.bea.com/wli/sb/stages/config">.</con:xpathText>
+                                            </con3:location>
+                                            <con3:expr>
+                                                <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config"><![CDATA[<IntCommonAuthTokenCollection xmlns="http://xmlns.oracle.com/pcbpel/adapter/db/top/CCB_DB_GetAuthToken">
+  <IntCommonAuthToken>
+    <sno>1</sno>
+        <serviceName>CCB_Common_GetAccessToken_SmartOps</serviceName>
+
+    <authToken>{fn:data($idSession)}</authToken>
+    <expDate>{fn:current-dateTime() + xs:dayTimeDuration("PT23H")}</expDate>
+    <createdBy>SOA</createdBy>
+    <createdDate>{fn:current-dateTime()}</createdDate>
+  </IntCommonAuthToken>
+  </IntCommonAuthTokenCollection>]]></con:xqueryText>
+                                            </con3:expr>
+                                        </con3:replace>
+                                        <con3:routing-options xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+                                            <con4:id xmlns:con4="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.42.199fbc67bff.N7ffe</con4:id>
+                                            <con3:qualityOfService>exactly-once</con3:qualityOfService>
+                                        </con3:routing-options>
+                                    </con2:outboundTransform>
+                                </con2:route>
+                                <con2:javaScript>
+                                    <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-a6e0271.N72c93dd2.45.199fbdcf853.N8000</con3:id>
+                                    <con2:script>process.body=process.GetTokenOutput</con2:script>
+                                </con2:javaScript>
+                            </con2:actions>
+                        </con2:case>
+                        <con2:default>
+                            <con2:assign varName="sessionId">
+                                <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N74fd</con3:id>
+                                <con2:expr>
+                                    <con:xqueryText xmlns:con="http://www.bea.com/wli/sb/stages/config">fn:data($DBOutput//*:authToken)</con:xqueryText>
+                                </con2:expr>
+                            </con2:assign>
+                            <con2:javaScript>
+                                <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-ab43699.N1b463d25.0.199eb62beb2.N7499</con3:id>
+                                <con2:script>process.body={
+"IdSession": process.sessionId,
+"Result": true
+}</con2:script>
+                            </con2:javaScript>
+                        </con2:default>
+                    </con2:ifThenElse>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:pipeline-node name="Pipeline Pair Node">
+                <con:request>request-ab43699.N1b463d25.0.199eb62beb2.N76d4</con:request>
+                <con:response>response-ab43699.N1b463d25.0.199eb62beb2.N76d3</con:response>
+            </con:pipeline-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

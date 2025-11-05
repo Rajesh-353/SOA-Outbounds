@@ -1,0 +1,35 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xs:schema targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/top/CCB_DB_GetAuthToken" xmlns="http://xmlns.oracle.com/pcbpel/adapter/db/top/CCB_DB_GetAuthToken" elementFormDefault="qualified" attributeFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:element name="IntCommonAuthTokenCollection" type="IntCommonAuthTokenCollection"/>
+   <xs:complexType name="IntCommonAuthTokenCollection">
+      <xs:sequence>
+         <xs:element name="IntCommonAuthToken" type="IntCommonAuthToken" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:complexType name="IntCommonAuthToken">
+      <xs:sequence>
+         <xs:element name="sno" type="xs:decimal"/>
+         <xs:element name="serviceName" type="string2000" minOccurs="0"/>
+         <xs:element name="authToken" type="xs:base64Binary" minOccurs="0"/>
+         <xs:element name="expDate" type="xs:dateTime" minOccurs="0"/>
+         <xs:element name="createdBy" type="string200" minOccurs="0"/>
+         <xs:element name="createdDate" type="xs:dateTime" minOccurs="0"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:element name="CCB_DB_GetAuthTokenSelect_serviceNameInputParameters" type="CCB_DB_GetAuthTokenSelect_serviceName"/>
+   <xs:complexType name="CCB_DB_GetAuthTokenSelect_serviceName">
+      <xs:sequence>
+         <xs:element name="serviceName" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:simpleType name="string2000">
+      <xs:restriction base="xs:string">
+         <xs:maxLength value="2000"/>
+      </xs:restriction>
+   </xs:simpleType>
+   <xs:simpleType name="string200">
+      <xs:restriction base="xs:string">
+         <xs:maxLength value="200"/>
+      </xs:restriction>
+   </xs:simpleType>
+</xs:schema>

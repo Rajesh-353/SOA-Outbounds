@@ -1,0 +1,29 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.nama.com/CreateBulkTask/Response" targetNamespace="http://schemas.nama.com/CreateBulkTask/Response" elementFormDefault="qualified" xmlns:nxsd="http://xmlns.oracle.com/pcbpel/nxsd" nxsd:version="JSON" nxsd:encoding="UTF-8">
+   <xsd:element name="response">
+      <xsd:complexType>
+         <xsd:sequence>
+            <xsd:element name="TasksResultList" maxOccurs="unbounded">
+               <xsd:complexType>
+                  <xsd:sequence>
+                     <xsd:element name="AccountNumber" type="xsd:string"/>
+                     <xsd:element name="IdTask" type="xsd:string"/>
+                     <xsd:element name="IdTaskCase" type="xsd:string"/>
+                     <xsd:element name="IdFieldActivity" type="xsd:string"/>
+                     <xsd:element name="Result" type="xsd:boolean"/>
+                     <xsd:element name="IdErrorCode" type="xsd:string"/>
+                     <xsd:element name="ErrorMessage" type="xsd:string"/>
+                     <xsd:element name="ErrorDetails" type="xsd:string"/>
+                     <xsd:element name="DeadlineDate" type="xsd:string"/>
+                     <xsd:element name="IdTaskStatus" type="xsd:string"/>
+                  </xsd:sequence>
+               </xsd:complexType>
+            </xsd:element>
+         </xsd:sequence>
+      </xsd:complexType>
+   </xsd:element>
+<xsd:annotation xmlns="">
+      <xsd:appinfo>NXSDSAMPLE=</xsd:appinfo>
+      <xsd:appinfo>USEHEADER=false</xsd:appinfo>
+   </xsd:annotation>
+</xsd:schema>

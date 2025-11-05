@@ -1,0 +1,23 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+   <entry key="LOOKUPPRONTOFORM.USERID:db_column_type">VARCHAR2</entry>
+   <entry key="LOOKUPPRONTOFORM.FATYPE:db_column_not_null">false</entry>
+   <entry key="LOOKUPPRONTOFORM.FORMID:db_column_size">100</entry>
+   <entry key="LOOKUPPRONTOFORM.USERID:db_column_not_null">false</entry>
+   <entry key="LOOKUPPRONTOFORM.FATYPE:db_column_size">100</entry>
+   <entry key="LOOKUPPRONTOFORM.AREACODE:db_column_type">VARCHAR2</entry>
+   <entry key="LOOKUPPRONTOFORM.AREACODE:db_column_not_null">false</entry>
+   <entry key="return_single_result_set">false</entry>
+   <entry key="LOOKUPPRONTOFORM:db_column_3">AREACODE</entry>
+   <entry key="LOOKUPPRONTOFORM:db_column_2">FATYPE</entry>
+   <entry key="LOOKUPPRONTOFORM:db_column_1">FORMID</entry>
+   <entry key="LOOKUPPRONTOFORM.FORMID:db_column_not_null">false</entry>
+   <entry key="LOOKUPPRONTOFORM.USERID:db_column_size">100</entry>
+   <entry key="LOOKUPPRONTOFORM:db_column_0">USERID</entry>
+   <entry key="LOOKUPPRONTOFORM:db_table_type">TABLE</entry>
+   <entry key="root_descriptor_alias">LOOKUPPRONTOFORM</entry>
+   <entry key="LOOKUPPRONTOFORM.AREACODE:db_column_size">100</entry>
+   <entry key="LOOKUPPRONTOFORM.FORMID:db_column_type">VARCHAR2</entry>
+   <entry key="LOOKUPPRONTOFORM.FATYPE:db_column_type">VARCHAR2</entry>
+</properties>

@@ -1,0 +1,24 @@
+<wsdl:definitions name="BS_DBLookup" targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/ProntoformApplication/CCBProntoFormsService/BS_DBLookup" xmlns:tns="http://xmlns.oracle.com/pcbpel/adapter/db/ProntoformApplication/CCBProntoFormsService/BS_DBLookup" xmlns:jca="http://xmlns.oracle.com/pcbpel/wsdl/jca/" xmlns:plt="http://schemas.xmlsoap.org/ws/2003/05/partner-link/" xmlns:top="http://xmlns.oracle.com/pcbpel/adapter/db/top/BS_DBLookup" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <plt:partnerLinkType name="BS_DBLookup_plt">
+    <plt:role name="BS_DBLookup_role">
+      <plt:portType name="tns:BS_DBLookup_ptt"/>
+    </plt:role>
+  </plt:partnerLinkType>
+    <wsdl:types>
+      <schema xmlns="http://www.w3.org/2001/XMLSchema">
+        <import namespace="http://xmlns.oracle.com/pcbpel/adapter/db/top/BS_DBLookup" schemaLocation="BS_DBLookup_table.xsd"/>
+      </schema>
+    </wsdl:types>
+    <wsdl:message name="BS_DBLookupSelect_inputParameters">
+        <wsdl:part name="BS_DBLookupSelect_inputParameters" element="top:BS_DBLookupSelect_fatype_areacodeInputParameters"/>
+    </wsdl:message>
+    <wsdl:message name="LookupprontoformCollection_msg">
+        <wsdl:part name="LookupprontoformCollection" element="top:LookupprontoformCollection"/>
+    </wsdl:message>
+    <wsdl:portType name="BS_DBLookup_ptt">
+        <wsdl:operation name="BS_DBLookupSelect">
+            <wsdl:input message="tns:BS_DBLookupSelect_inputParameters"/>
+            <wsdl:output message="tns:LookupprontoformCollection_msg"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

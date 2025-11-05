@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<xs:schema targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/BS_CCB_DB_CheckExistingFA" xmlns="http://xmlns.oracle.com/pcbpel/adapter/db/BS_CCB_DB_CheckExistingFA" elementFormDefault="qualified" attributeFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+   <xs:element name="BS_CCB_DB_CheckExistingFAInput" type="BS_CCB_DB_CheckExistingFAInput"/>
+   <xs:complexType name="BS_CCB_DB_CheckExistingFAInput">
+      <xs:sequence>
+         <xs:element name="SP_ID" type="xs:string" nillable="true"/>
+      </xs:sequence>
+   </xs:complexType>
+   <xs:element name="BS_CCB_DB_CheckExistingFAOutput" type="BS_CCB_DB_CheckExistingFAOutput"/>
+   <xs:complexType name="BS_CCB_DB_CheckExistingFAOutput">
+      <xs:sequence>
+         <xs:element name="COUNT" type="xs:int" nillable="true"/>
+      </xs:sequence>
+   </xs:complexType>
+</xs:schema>

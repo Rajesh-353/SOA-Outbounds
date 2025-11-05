@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config">
+    <con:coreEntry>
+        <con:binding type="Any XML"/>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router errorHandler="error-ab436ae.44260445.0.199c71c3d4e.N7075">
+        <con:pipeline type="error" name="error-ab436ae.44260445.0.199c71c3d4e.N7075">
+            <con:stage id="_StageId-ab436ae.44260445.0.199c71c3d4e.N7074" name="Stage Error Handler">
+                <con:context/>
+                <con:actions>
+                    <con1:reply isError="true" xmlns:con1="http://www.bea.com/wli/sb/stages/config">
+                        <con1:id>_ActionId-ab436ae.44260445.0.199c71c3d4e.N7041</con1:id>
+                    </con1:reply>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:branch-node type="condition" id="_FlowId-ab436ae.44260445.0.199c71c3d4e.N7173" name="BranchNode Check Target System">
+                <con:context/>
+                <con:branch-table variable="body">
+                    <con:xpath>
+                        <con1:xpathText xmlns:con1="http://www.bea.com/wli/sb/stages/config">./*:request/*:fieldActivity/*:targetSystem</con1:xpathText>
+                    </con:xpath>
+                    <con:branch name="INFOR">
+                        <con:operator>equals</con:operator>
+                        <con:value>'INFOR'</con:value>
+                        <con:flow>
+                            <con:route-node name="RouteNode INFOR" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                <con:context/>
+                                <con:actions>
+                                    <con1:route xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config">
+                                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab436ae.44260445.0.199c71c3d4e.N70a7</con2:id>
+                                        <con1:service ref="CCBProntoFormsService/ProxyService/PS_ProntoFormAPIService" xsi:type="ref:ProxyRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                        <con1:outboundTransform/>
+                                        <con1:responseTransform/>
+                                    </con1:route>
+                                </con:actions>
+                            </con:route-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:branch name="SmartOps">
+                        <con:operator>equals</con:operator>
+                        <con:value>'SmartOps'</con:value>
+                        <con:flow>
+                            <con:route-node name="RouteNode SmartOps" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                                <con:context/>
+                                <con:actions>
+                                    <con1:route xmlns:con1="http://www.bea.com/wli/sb/stages/routing/config">
+                                        <con2:id xmlns:con2="http://www.bea.com/wli/sb/stages/config">_ActionId-ab436ae.44260445.0.199c71c3d4e.N710d</con2:id>
+                                        <con1:service ref="CCB_FASync_SmartOps/ProxyService/PS_CCB_FASync_SmartOps" xsi:type="ref:ProxyRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                                        <con1:operation>execute</con1:operation>
+                                        <con1:outboundTransform>
+                                            <con2:replace varName="body" contents-only="true" xmlns:con2="http://www.bea.com/wli/sb/stages/transform/config">
+                                                <con3:id xmlns:con3="http://www.bea.com/wli/sb/stages/config">_ActionId-ab436ae.44260445.0.199c71c3d4e.N700e</con3:id>
+                                                <con3:disabled xmlns:con3="http://www.bea.com/wli/sb/stages/config">true</con3:disabled>
+                                                <con2:location>
+                                                    <con3:xpathText xmlns:con3="http://www.bea.com/wli/sb/stages/config">.</con3:xpathText>
+                                                </con2:location>
+                                                <con2:expr>
+                                                    <con3:xqueryText xmlns:con3="http://www.bea.com/wli/sb/stages/config">&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:con="http://schema.ifmis.com/contract">
+   &lt;soapenv:Header/>
+   &lt;soapenv:Body>{$body}
+   
+      &lt;/soapenv:Body>
+&lt;/soapenv:Envelope></con3:xqueryText>
+                                                </con2:expr>
+                                            </con2:replace>
+                                        </con1:outboundTransform>
+                                        <con1:responseTransform/>
+                                    </con1:route>
+                                </con:actions>
+                            </con:route-node>
+                        </con:flow>
+                    </con:branch>
+                    <con:default-branch>
+                        <con:flow/>
+                    </con:default-branch>
+                </con:branch-table>
+            </con:branch-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

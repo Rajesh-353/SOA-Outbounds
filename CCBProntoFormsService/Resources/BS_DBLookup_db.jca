@@ -1,0 +1,14 @@
+<adapter-config name="BS_DBLookup" adapter="db" wsdlLocation="BS_DBLookup.wsdl" xmlns="http://platform.integration.oracle/blocks/adapter/fw/metadata">
+  
+  <connection-factory UIConnectionName="SOAD_SOAINFRA" location="eis/db/ccb"/>
+  <endpoint-interaction portType="BS_DBLookup_ptt" operation="BS_DBLookupSelect">
+    <interaction-spec className="oracle.tip.adapter.db.DBReadInteractionSpec">
+      <property name="DescriptorName" value="BS_DBLookup.Lookupprontoform"/>
+      <property name="QueryName" value="BS_DBLookupSelect"/>
+      <property name="MappingsMetaDataURL" value="BS_DBLookup-or-mappings.xml"/>
+      <property name="ReturnSingleResultSet" value="false"/>
+      <property name="GetActiveUnitOfWork" value="false"/>
+    </interaction-spec>
+  </endpoint-interaction>
+
+</adapter-config>

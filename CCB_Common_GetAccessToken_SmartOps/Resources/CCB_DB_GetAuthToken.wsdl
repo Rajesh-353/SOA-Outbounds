@@ -1,0 +1,27 @@
+<wsdl:definitions name="CCB_DB_GetAuthToken" targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/NAMA-CR/CCB_Common_GetAccessToken_SmartOps/CCB_DB_GetAuthToken" xmlns:tns="http://xmlns.oracle.com/pcbpel/adapter/db/NAMA-CR/CCB_Common_GetAccessToken_SmartOps/CCB_DB_GetAuthToken" xmlns:jca="http://xmlns.oracle.com/pcbpel/wsdl/jca/" xmlns:plt="http://schemas.xmlsoap.org/ws/2003/05/partner-link/" xmlns:top="http://xmlns.oracle.com/pcbpel/adapter/db/top/CCB_DB_GetAuthToken" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <plt:partnerLinkType name="CCB_DB_GetAuthToken_plt">
+    <plt:role name="CCB_DB_GetAuthToken_role">
+      <plt:portType name="tns:CCB_DB_GetAuthToken_ptt"/>
+    </plt:role>
+  </plt:partnerLinkType>
+    <wsdl:types>
+      <schema xmlns="http://www.w3.org/2001/XMLSchema">
+        <import namespace="http://xmlns.oracle.com/pcbpel/adapter/db/top/CCB_DB_GetAuthToken" schemaLocation="CCB_DB_GetAuthToken_table.xsd"/>
+      </schema>
+    </wsdl:types>
+    <wsdl:message name="CCB_DB_GetAuthTokenSelect_inputParameters">
+        <wsdl:part name="CCB_DB_GetAuthTokenSelect_inputParameters" element="top:CCB_DB_GetAuthTokenSelect_serviceNameInputParameters"/>
+    </wsdl:message>
+    <wsdl:message name="IntCommonAuthTokenCollection_msg">
+        <wsdl:part name="IntCommonAuthTokenCollection" element="top:IntCommonAuthTokenCollection"/>
+    </wsdl:message>
+    <wsdl:portType name="CCB_DB_GetAuthToken_ptt">
+        <wsdl:operation name="merge">
+            <wsdl:input message="tns:IntCommonAuthTokenCollection_msg"/>
+        </wsdl:operation>
+        <wsdl:operation name="CCB_DB_GetAuthTokenSelect">
+            <wsdl:input message="tns:CCB_DB_GetAuthTokenSelect_inputParameters"/>
+            <wsdl:output message="tns:IntCommonAuthTokenCollection_msg"/>
+        </wsdl:operation>
+    </wsdl:portType>
+</wsdl:definitions>

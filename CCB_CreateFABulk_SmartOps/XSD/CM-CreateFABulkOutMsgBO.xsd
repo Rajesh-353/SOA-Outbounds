@@ -1,0 +1,124 @@
+<xsd:schema targetNamespace="http://ouaf.oracle.com/schemas/f1bo/CM-CreateFABulkOutMsgBO" elementFormDefault="qualified"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="request">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="taskList" minOccurs="0" maxOccurs="unbounded">
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="accountNumber">
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:maxLength value="50"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="task" minOccurs="0">
+                <xsd:complexType>
+                  <xsd:sequence>
+                    <xsd:element name="idTaskCase" nillable="true" type="xsd:decimal" minOccurs="0"/>
+                    <xsd:element name="idFieldActivity">
+                      <xsd:simpleType>
+                        <xsd:restriction base="xsd:string">
+                          <xsd:maxLength value="10"/>
+                        </xsd:restriction>
+                      </xsd:simpleType>
+                    </xsd:element>
+                    <xsd:element name="fieldActivityType">
+                      <xsd:simpleType>
+                        <xsd:restriction base="xsd:string">
+                          <xsd:maxLength value="8"/>
+                        </xsd:restriction>
+                      </xsd:simpleType>
+                    </xsd:element>
+                    <xsd:element name="taskCreationDate" nillable="true" type="xsd:dateTime"/>
+                    <xsd:element name="idCase" minOccurs="0">
+                      <xsd:simpleType>
+                        <xsd:restriction base="xsd:string">
+                          <xsd:maxLength value="10"/>
+                        </xsd:restriction>
+                      </xsd:simpleType>
+                    </xsd:element>
+                    <xsd:element name="caseType" minOccurs="0">
+                      <xsd:simpleType>
+                        <xsd:restriction base="xsd:string">
+                          <xsd:maxLength value="12"/>
+                        </xsd:restriction>
+                      </xsd:simpleType>
+                    </xsd:element>
+                    <xsd:element name="caseCreationDate" nillable="true" type="xsd:dateTime" minOccurs="0"/>
+                    <xsd:element name="scheduledDate" nillable="true" type="xsd:dateTime" minOccurs="0"/>
+                    <xsd:element name="idPriority" nillable="true" type="xsd:decimal" minOccurs="0"/>
+                    <xsd:element name="taskDataList" minOccurs="0" maxOccurs="unbounded">
+                      <xsd:complexType>
+                        <xsd:sequence>
+                          <xsd:element name="idDataType" type="xsd:string"/>
+                          <xsd:element name="dataIndex" nillable="true" type="xsd:decimal" default="0"/>
+                          <xsd:element name="dataValue" type="xsd:string" minOccurs="0"/>
+                        </xsd:sequence>
+                        <xsd:attribute name="action" type="xsd:string"/>
+                      </xsd:complexType>
+                    </xsd:element>
+                  </xsd:sequence>
+                </xsd:complexType>
+              </xsd:element>
+            </xsd:sequence>
+            <xsd:attribute name="action" type="xsd:string"/>
+          </xsd:complexType>
+        </xsd:element>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="SOAResponse">
+
+<xsd:complexType>
+<xsd:choice>
+  <xsd:element name="response">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="tasksResultList" minOccurs="0" maxOccurs="unbounded">
+          <xsd:complexType>
+            <xsd:sequence>
+              <xsd:element name="accountNumber" minOccurs="0">
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:maxLength value="50"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="idTask" nillable="true" type="xsd:decimal" minOccurs="0"/>
+              <xsd:element name="idTaskCase" nillable="true" type="xsd:decimal" minOccurs="0"/>
+              <xsd:element name="idFieldActivity" minOccurs="0">
+                <xsd:simpleType>
+                  <xsd:restriction base="xsd:string">
+                    <xsd:maxLength value="10"/>
+                  </xsd:restriction>
+                </xsd:simpleType>
+              </xsd:element>
+              <xsd:element name="result" nillable="true" type="xsd:boolean"/>
+              <xsd:element name="idErrorCode" nillable="true" type="xsd:decimal" minOccurs="0"/>
+              <xsd:element name="errorMessage" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="errorDetails" type="xsd:string" minOccurs="0"/>
+              <xsd:element name="deadlineDate" nillable="true" type="xsd:dateTime" minOccurs="0"/>
+              <xsd:element name="idTaskStatus" nillable="true" type="xsd:decimal" minOccurs="0"/>
+            </xsd:sequence>
+            <xsd:attribute name="action" type="xsd:string"/>
+          </xsd:complexType>
+        </xsd:element>
+        
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="error">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element name="IdErrorCode" type="xsd:string"/>
+        <xsd:element name="ErrorMessage" type="xsd:integer"/>
+        <xsd:element name="ErrorDetails" type="xsd:string"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  </xsd:choice>
+  </xsd:complexType>
+  </xsd:element>
+</xsd:schema>
